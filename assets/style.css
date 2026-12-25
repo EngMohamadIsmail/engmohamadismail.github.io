@@ -48,7 +48,7 @@ section{padding-block:clamp(48px,7vw,88px)}
 .awning i:nth-child(even){background:var(--store-pale)}
 .front img{width:100%;margin-top:clamp(-23px,-2.2vw,-13px);padding-top:clamp(13px,2.2vw,23px);border-radius:0 0 6px 6px;background:#fff}
 .front.fazaah img{background:#0A111E}
-.settings{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 28px;margin-top:30px}
+.settings{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 28px;margin-top:30px}
 .settings div{border-top:2px solid var(--ink);padding-top:10px}
 .settings dt{color:var(--soft);font-size:.94rem}.settings dd{font-weight:600}
 [hidden]{display:none!important}
