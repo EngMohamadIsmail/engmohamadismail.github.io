@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fazaah: a car workshop, from booking to invoice | Mohamad Ismail</title>
+<meta name="description" content="A workshop system on Odoo 20 for a car service center in Jeddah: online booking, job cards, a team app, customer approval by link, and e-invoicing tested in the ZATCA sandbox.">
+<link rel="canonical" href="https://engmohamadismail.github.io/fazaah/">
+<link rel="alternate" hreflang="en" href="https://engmohamadismail.github.io/fazaah/">
+<link rel="alternate" hreflang="ar" href="https://engmohamadismail.github.io/ar/fazaah/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fazaah: a car workshop, from booking to invoice | Mohamad Ismail">
+<meta property="og:description" content="A workshop system on Odoo 20 for a car service center in Jeddah: online booking, job cards, a team app, customer approval by link, and e-invoicing tested in the ZATCA sandbox.">
+<meta property="og:url" content="https://engmohamadismail.github.io/fazaah/">
+<meta property="og:image" content="https://engmohamadismail.github.io/assets/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123F3A">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="wrap top"><a class="me" href="../">Mohamad Ismail</a><a href="../#work">Work</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a><a href="../ar/fazaah/" lang="ar" hreflang="ar">العربية</a></header>
+<main class="case">
+<div class="wrap hero"><h1>Fazaah: a car workshop, from booking to invoice</h1><p class="lead">A customer books online, a technician works from a phone, and the owner needs an invoice the tax authority accepts. I built Fazaah as one system for the three of them, on top of Tasheel.</p><dl class="facts"><div><dt>My role</dt><dd>Everything: product, code and operations</dd></div><div><dt>Status</dt><dd>Pilot, ready to launch</dd></div><div><dt>Backend</dt><dd>Odoo 20, Python, PostgreSQL</dd></div><div><dt>Clients</dt><dd>Next.js website, two React Native apps</dd></div></dl></div>
+<div class="wrap">
+<section class="book"><div><h2>The customer picks a service, or just describes the fault</h2><p>The site shows each service with its price, and the booking window takes the day, the time and the car. A customer who does not know the name of the service can tell Musleh what is wrong, and book from his answer.</p></div><div class="phones"><figure><img src="../assets/booking.webp" width="568" height="890" alt="The booking window" loading="lazy"><figcaption>The booking window</figcaption></figure><figure><img src="../assets/musleh-chat-en.webp" width="500" height="992" alt="Musleh, the assistant of Fazaah" loading="lazy"><figcaption>Musleh, the assistant of Fazaah</figcaption></figure></div></section>
+<section><h2>One visit, without typing anything twice</h2><p>A booking becomes one job card. The status of the order follows the car, so the website, the customer’s app and the team see the same thing.</p><ol class="steps"><li>The customer books a service and a time, and writes which car it is.</li><li>The technician receives the car from the list of appointments. The car and the complaint are already in the card.</li><li>The inspection is a list: good, needs watching, needs repair. Photos and prices are added from the phone.</li><li>The customer approves from a private link sent on WhatsApp, without an account.</li><li>The work is done and timed, the manager issues the invoice, and the car is delivered.</li></ol><figure><img src="../assets/workshop-team.webp" width="1700" height="1128" alt="The team app: the job card, an inspection item, photos and prices" loading="lazy"><figcaption>The team app: the job card, an inspection item, photos and prices</figcaption></figure></section>
+<section><h2>The customer approves each line, not a total</h2><p>Every item says why it is needed, what it costs, and whether it can wait. The customer accepts all of it, a part of it, or nothing.</p><p>Work found later needs an approval of its own. A technician cannot issue an invoice; that belongs to the manager.</p><figure><img src="../assets/workshop-approval.webp" width="1700" height="1128" alt="The customer’s page: what is needed now, what can wait, and the price of each" loading="lazy"><figcaption>The customer’s page: what is needed now, what can wait, and the price of each</figcaption></figure><figure><img src="../assets/workshop-screen.webp" width="1500" height="844" alt="The waiting room screen, with demo cars. It shows part of each plate and no names" loading="lazy"><figcaption>The waiting room screen, with demo cars. It shows part of each plate and no names</figcaption></figure></section>
+<section><h2>E-invoicing that survives a lost connection</h2><p>In Saudi Arabia, invoices are reported to ZATCA. Odoo signs an invoice and sends it. I built what a workshop needs around that:</p><ul><li>A queue in the background, so issuing an invoice never waits for ZATCA</li><li>If no answer comes, the same signed file is sent again after 5 minutes, then 15, then an hour. It is never issued twice</li><li>A refused invoice shows the reason in Arabic and how to fix it, on the job card and in the app</li><li>A setup screen asks for the company’s details, checks them, and connects the workshop</li></ul><p style="margin-top:18px">Tested in the ZATCA sandbox: the connection works, invoices were accepted, and one refused on purpose was corrected and then accepted. It is not connected to the real ZATCA service, and is added to the store when the center has a VAT number.</p><figure><img src="../assets/workshop-zatca.webp" width="1700" height="1100" alt="A test invoice, and a refusal explained in the team app. All the data is invented" loading="lazy"><figcaption>A test invoice, and a refusal explained in the team app. All the data is invented</figcaption></figure></section>
+<section><h2>Adding tax without changing the price</h2><p>A workshop without a VAT number must not charge VAT. When the number is written in the setup screen, the system switches to Saudi tax and puts the 15% inside the price. The customer pays the same amount, and old invoices stay as they were.</p></section>
+<section><h2>Rehearsed before it reached the store</h2><p>Before the first deployment, I ran the whole update on a database set up like the real store, with its general accounting and no VAT number, and walked one visit from booking to delivery. Automated tests cover the workshop, its API and the ZATCA queue.</p></section>
+<section><h2>See more</h2><p>Fazaah runs on <a href="../tasheel/">Tasheel</a>, which handles its website, bookings and payments. The code is private.</p></section>
+</div>
+<section class="contact" id="contact"><div class="wrap"><h2>Have a platform to build or to fix? Write to me.</h2><a class="mail" href="mailto:eng.mohamad.ismail.777@gmail.com">eng.mohamad.ismail.777@gmail.com</a><div class="links"><a href="https://www.linkedin.com/in/eng-mohamad-ismail">LinkedIn</a><a href="https://github.com/EngMohamadIsmail">GitHub</a></div></div></section>
+</main>
+<footer class="wrap">Designed and built by Mohamad Ismail.</footer>
+</body>
+</html>
